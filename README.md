@@ -14,7 +14,7 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 - Press any key to exit cleanly
 
 ### Quick Install
-Make sure you have [Gleam](https://gleam.rungetting-started/) and Erlang installed:
+Make sure you have [Gleam](https://gleam.run/install/) and Erlang installed:
 
 ```sh
 curl -L https://github.com/slntly/calmy/releases/latest/download/calmy -o ~/.local/bin/calmy
@@ -23,7 +23,7 @@ chmod +x ~/.local/bin/calmy
 
 ## Manual build & Install
 
-Make sure you have [Gleam](https://gleam.rungetting-started/) and Erlang installed:
+Make sure you have [Gleam](https://gleam.run/install/) and Erlang installed:
 
 ```sh
 git clone https://github.com/slntly/calmy.git
