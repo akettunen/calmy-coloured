@@ -51,7 +51,9 @@ pub fn main() {
 
 
   io.print(ansi.clear_screen <> ansi.hide_cursor)
+  exit_on_key(ansi.show_cursor)
   io.println("")
+
   animate(new_steam_row(), new_steam_row(), info)
 }
 
@@ -62,15 +64,19 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
       let #(left, right) = pair
       "  " <> left <> "   " <> right
     })
-    |> string.join("\n")
+    |> string.join("\r\n")
 
-  io.println(ansi.sync_start <> frame <> ansi.sync_end)
+  io.print(ansi.sync_start <> frame <> "\r\n" <> ansi.sync_end)
 
   sleep(animation_speed)
 
-  io.print(cursor_up(6))
+  io.print("\r" <> cursor_up(6))
   animate(bottom_steam, new_steam_row(), info)
 }
 
+
 @external(erlang, "timer", "sleep")
 fn sleep(ms: Int) -> Nil
+
+@external(erlang, "input_ffi", "exit_on_key")
+fn exit_on_key(show_cursor: String) -> Nil
