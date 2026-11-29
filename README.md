@@ -4,7 +4,7 @@
 
 A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea.
 
-![calmy preview](assets/preview.png)
+![calmy preview](assets/preview.gif)
 
 ## Features
 
@@ -13,7 +13,7 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 - Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a cozy message
 - Press any key to exit cleanly
 
-### Quick Install
+## Quick Install
 Make sure you have [Gleam](https://gleam.run/install/) and Erlang installed:
 
 ```sh
