@@ -1,9 +1,12 @@
 import gleam/list
 import gleam/string
 
-pub fn new_steam_row(chars: List(String)) -> String {
+/// Characters used for steam generation
+const steam_chars = ["#", "*", ":", "°", "·", ".", " ", " ", " "]
+
+pub fn new_steam_row() -> String {
   let steam =
-    list.repeat(chars, 3)
+    list.repeat(steam_chars, 3)
     |> list.filter_map(fn(pool) { list.first(list.sample(pool, 1)) })
     |> string.concat()
 

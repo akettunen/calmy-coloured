@@ -15,7 +15,7 @@ pub fn mug_dimensions_test() {
 }
 
 pub fn steam_row_length_test() {
-  let row = mug.new_steam_row(["#", "*", " "])
+  let row = mug.new_steam_row()
   assert string.length(row) == 9
 }
 

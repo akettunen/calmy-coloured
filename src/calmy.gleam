@@ -8,18 +8,11 @@ import sysinfo
 /// Time taken for a frame to change (ms)
 const animation_speed = 350
 
-/// Characters used for steam generation
-const steam_chars = ["#", "*", ":", "°", "·", ".", " ", " ", " "]
-
-fn next_steam() -> String {
-  mug.new_steam_row(steam_chars)
-}
-
 pub fn main() {
   io.print(ansi.clear_screen <> ansi.hide_cursor <> "\r\n")
   exit_on_key(ansi.show_cursor)
 
-  animate(next_steam(), next_steam(), sysinfo.get_lines())
+  animate(mug.new_steam_row(), mug.new_steam_row(), sysinfo.get_lines())
 }
 
 fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
@@ -34,7 +27,7 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
   sleep(animation_speed)
 
   io.print("\r" <> ansi.cursor_up(6))
-  animate(bottom_steam, next_steam(), info)
+  animate(bottom_steam, mug.new_steam_row(), info)
 }
 
 @external(erlang, "timer", "sleep")
