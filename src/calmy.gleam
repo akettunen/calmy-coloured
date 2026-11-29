@@ -3,19 +3,15 @@ import gleam/io
 import gleam/list
 import gleam/string
 
+import ansi
+
 /// Time taken for a frame to change (ms)
 const animation_speed = 350
 /// Characters used for steam generation
 const steam_chars = ["#", "#", "*", ":", " ", " "]
 
-const esc = "\u{001b}"
-const clear_screen = esc <> "[2J" <> esc <> "[H"
-const hide_cursor = esc <> "[?25l"
-const sync_start = esc <> "[?2026h"
-const sync_end = esc <> "[?2026l"
-
 fn cursor_up(lines: Int) -> String {
-  esc <> "[" <> int.to_string(lines) <> "A"
+  ansi.esc <> "[" <> int.to_string(lines) <> "A"
 }
 
 fn random_char(chars: List(String)) -> String {
@@ -50,7 +46,7 @@ fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
 }
 
 pub fn main() {
-  io.print(clear_screen <> hide_cursor)
+  io.print(ansi.clear_screen <> ansi.hide_cursor)
   animate(new_steam_row(), new_steam_row())
 }
 
@@ -60,7 +56,7 @@ fn animate(top_steam: String, bottom_steam: String) -> Nil {
     |> list.map(fn(line) { "  " <> line })
     |> string.join("\n")
 
-  io.println(sync_start <> frame <> sync_end)
+  io.println(ansi.sync_start <> frame <> ansi.sync_end)
 
   sleep(animation_speed)
 
