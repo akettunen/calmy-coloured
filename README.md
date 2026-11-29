@@ -13,8 +13,41 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 - Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a cozy message
 - Press any key to exit cleanly
 
-## Quick Install
-Make sure you have [Gleam](https://gleam.run/install/) and Erlang installed:
+### Quick Install
+
+Make sure you have **Erlang** installed:
+
+<details>
+<summary>How to install Erlang on popular distros</summary>
+
+- **Arch Linux:**
+  ```sh
+  sudo pacman -S erlang-headless
+  ```
+- **Debian / Ubuntu:**
+  ```sh
+  sudo apt install erlang-nox
+  ```
+- **Fedora:**
+  ```sh
+  sudo dnf install erlang
+  ```
+- **openSUSE:**
+  ```sh
+  sudo zypper install erlang
+  ```
+- **Alpine Linux:**
+  ```sh
+  sudo apk add erlang
+  ```
+- **Void Linux:**
+  ```sh
+  sudo xbps-install -S erlang
+  ```
+
+</details>
+
+Then download the latest release binary:
 
 ```sh
 curl -L https://github.com/slntly/calmy/releases/latest/download/calmy -o ~/.local/bin/calmy
@@ -23,17 +56,13 @@ chmod +x ~/.local/bin/calmy
 
 ## Manual build & Install
 
-Make sure you have [Gleam](https://gleam.run/install/) and Erlang installed:
+Make sure you have both [Gleam](https://gleam.run) and **Erlang** installed, then clone and build:
 
 ```sh
 git clone https://github.com/slntly/calmy.git
 cd calmy
+gleam build 
 gleam run -m gleescript
-```
-
-Move the generated executable to your `PATH`:
-
-```sh
 mv calmy ~/.local/bin/
 ```
 
