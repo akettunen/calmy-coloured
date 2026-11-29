@@ -9,7 +9,7 @@ import sysinfo
 const animation_speed = 350
 
 /// Characters used for steam generation
-const steam_chars = ["#", "#", "*", ":", " ", " "]
+const steam_chars = ["#", "*", ":", "°", "·", ".", " ", " ", " "]
 
 fn next_steam() -> String {
   mug.new_steam_row(steam_chars)
