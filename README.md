@@ -13,7 +13,7 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 - Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a cozy message
 - Press any key to exit cleanly
 
-### Quick Install
+## Quick Install
 
 Make sure you have **Erlang** installed:
 
