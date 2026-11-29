@@ -11,10 +11,6 @@ const animation_speed = 350
 /// Characters used for steam generation
 const steam_chars = ["#", "#", "*", ":", " ", " "]
 
-fn cursor_up(lines: Int) -> String {
-  ansi.esc <> "[" <> int.to_string(lines) <> "A"
-}
-
 fn random_char(chars: List(String)) -> String {
   let len = list.length(chars)
   let idx = int.random(len)
@@ -70,7 +66,7 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
 
   sleep(animation_speed)
 
-  io.print("\r" <> cursor_up(6))
+  io.print("\r" <> ansi.cursor_up(6))
   animate(bottom_steam, new_steam_row(), info)
 }
 
