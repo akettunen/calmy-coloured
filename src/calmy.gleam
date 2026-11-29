@@ -4,6 +4,7 @@ import gleam/list
 import gleam/string
 
 import ansi
+import sysinfo
 
 /// Time taken for a frame to change (ms)
 const animation_speed = 350
@@ -46,14 +47,21 @@ fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
 }
 
 pub fn main() {
+  let info = sysinfo.get_lines()
+
+
   io.print(ansi.clear_screen <> ansi.hide_cursor)
-  animate(new_steam_row(), new_steam_row())
+  io.println("")
+  animate(new_steam_row(), new_steam_row(), info)
 }
 
-fn animate(top_steam: String, bottom_steam: String) -> Nil {
+fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
   let frame =
-    build_mug(top_steam, bottom_steam)
-    |> list.map(fn(line) { "  " <> line })
+    list.zip(build_mug(top_steam, bottom_steam), info)
+    |> list.map(fn(pair) {
+      let #(left, right) = pair
+      "  " <> left <> "   " <> right
+    })
     |> string.join("\n")
 
   io.println(ansi.sync_start <> frame <> ansi.sync_end)
@@ -61,7 +69,7 @@ fn animate(top_steam: String, bottom_steam: String) -> Nil {
   sleep(animation_speed)
 
   io.print(cursor_up(6))
-  animate(bottom_steam, new_steam_row())
+  animate(bottom_steam, new_steam_row(), info)
 }
 
 @external(erlang, "timer", "sleep")
