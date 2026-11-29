@@ -13,8 +13,26 @@ pub fn get_lines() -> List(String) {
     "shell   " <> shell(),
     "uptime  " <> uptime(),
     "",
-    "",
+    motd(),
   ]
+}
+
+fn motd() -> String {
+  let quotes = [
+    "take a deep breath...",
+    "slow down and sip your tea",
+    "cozy moments, quiet mind",
+    "warm cup, calm thoughts",
+    "no rush, enjoy the stillness",
+    "let the world wait a little",
+    "breathe in, breathe out",
+  ]
+
+  let idx = int.random(list.length(quotes))
+  case list.drop(quotes, idx) {
+    [first, ..] -> first
+    [] -> "stay calm..."
+  }
 }
 
 fn os() -> String {
