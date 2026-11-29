@@ -1,6 +1,7 @@
 name = "calmy"
 version = "1.0.0"
 licences = ["MIT"]
+description = "add a bit of coziness to your Linux"
 
 [dependencies]
 gleam_stdlib = ">= 1.0.0 and < 2.0.0"
