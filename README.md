@@ -13,7 +13,15 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 - Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a cozy message
 - Press any key to exit cleanly
 
-## Build & Install
+### Quick Install
+Make sure you have [Gleam](https://gleam.rungetting-started/) and Erlang installed:
+
+```sh
+curl -L https://github.com/slntly/calmy/releases/latest/download/calmy -o ~/.local/bin/calmy
+chmod +x ~/.local/bin/calmy
+```
+
+## Manual build & Install
 
 Make sure you have [Gleam](https://gleam.rungetting-started/) and Erlang installed:
 
