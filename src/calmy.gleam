@@ -1,12 +1,10 @@
 import ansi
+import config
 import gleam/io
 import gleam/list
 import gleam/string
 import mug
 import sysinfo
-
-/// Time taken for a frame to change (ms)
-const animation_speed = 350
 
 pub fn main() {
   io.print(ansi.clear_screen <> ansi.hide_cursor <> "\r\n")
@@ -24,7 +22,7 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
 
   io.print(ansi.sync_start <> frame <> "\r\n" <> ansi.sync_end)
 
-  sleep(animation_speed)
+  sleep(config.animation_speed)
 
   io.print("\r" <> ansi.cursor_up(6))
   animate(bottom_steam, mug.new_steam_row(), info)

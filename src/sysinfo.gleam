@@ -1,3 +1,4 @@
+import config
 import envoy
 import gleam/float
 import gleam/int
@@ -18,18 +19,8 @@ pub fn get_lines() -> List(String) {
 }
 
 fn motd() -> String {
-  let quotes = [
-    "take a deep breath...",
-    "slow down and sip your tea",
-    "cozy moments, quiet mind",
-    "warm cup, calm thoughts",
-    "no rush, enjoy the stillness",
-    "let the world wait a little",
-    "breathe in, breathe out",
-  ]
-
-  let idx = int.random(list.length(quotes))
-  case list.drop(quotes, idx) {
+  let idx = int.random(list.length(config.quotes))
+  case list.drop(config.quotes, idx) {
     [first, ..] -> first
     [] -> "stay calm..."
   }
