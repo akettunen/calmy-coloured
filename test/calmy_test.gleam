@@ -1,3 +1,4 @@
+import config
 import gleam/list
 import gleam/string
 import gleeunit
@@ -9,7 +10,7 @@ pub fn main() -> Nil {
 
 pub fn mug_dimensions_test() {
   let lines = mug.build_mug("    #:#  ", "    :*   ")
-  assert list.length(lines) == 6
+  assert list.length(lines) == config.entries() |> list.length()
   assert list.all(lines, fn(line) { string.length(line) == 9 })
 }
 

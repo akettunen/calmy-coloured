@@ -23,7 +23,7 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
 
   sleep(config.animation_speed)
 
-  io.print("\r" <> ansi.cursor_up(6))
+  io.print("\r" <> ansi.cursor_up(config.entries() |> list.length()))
   animate(bottom_steam, mug.new_steam_row(), info)
 }
 

@@ -12,7 +12,7 @@ pub fn new_steam_row() -> String {
 }
 
 pub fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
-  [
+  let mug = [
     top_steam,
     bottom_steam,
     "  _.---. ",
@@ -20,4 +20,15 @@ pub fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
     " \\|     |",
     "  `*___*'",
   ]
+
+  pad_end(mug, config.entries() |> list.length(), " " |> string.repeat(9))
+}
+
+fn pad_end(items: List(a), target_length: Int, pad_with: a) -> List(a) {
+  let missing = target_length - list.length(items)
+
+  case missing > 0 {
+    True -> list.append(items, list.repeat(pad_with, times: missing))
+    False -> items
+  }
 }
