@@ -26,7 +26,7 @@ const label_width = 8
 
 /// Lines of info that will be displayed to the side of the mug
 pub fn entries() -> List(String) {
-  // avalible entries:
+  // available entries:
   // user, hostname, os, kernel, shell, uptime, motd
   [
     // pad_end("<label>", label_width, " ") <> sysinfo.<entry>()

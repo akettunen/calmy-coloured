@@ -33,6 +33,7 @@ git clone https://github.com/slntly/calmy.git
 cd calmy
 gleam build --target javascript
 bun build ./entry.mjs --compile --minify --outfile calmy
+mv ./calmy ~/.local/bin/calmy # (optional) Move the compiled binary into your PATH
 ```
 
 ### Option 2: Erlang Escript
@@ -44,7 +45,18 @@ git clone https://github.com/slntly/calmy.git
 cd calmy
 gleam build
 gleam run -m gleescript
+mv ./calmy ~/.local/bin/calmy # (optional) Move the compiled binary into your PATH
 ```
+
+## Configuration
+
+Following the suckless philosophy, `calmy` is configured directly in [`src/config.gleam`](src/config.gleam) before building. You can customize:
+- `animation_speed` — frame delay in milliseconds
+- `steam_chars` — character pool for procedural steam
+- `quotes` — cozy MOTD lines
+- `entries()` — system info lines displayed next to the mug
+
+After editing [`src/config.gleam`](src/config.gleam), simply recompile using one of the build commands above.
 
 ## License
 
