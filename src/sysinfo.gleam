@@ -14,6 +14,18 @@ pub fn motd(quotes: List(String)) -> String {
   }
 }
 
+pub fn user() -> String {
+  envoy.get("USER")
+  |> result.unwrap("user")
+  |> string.trim()
+}
+
+pub fn hostname() -> String {
+  simplifile.read("/etc/hostname")
+  |> result.unwrap("hostname")
+  |> string.trim()
+}
+
 pub fn os() -> String {
   simplifile.read("/etc/os-release")
   |> result.unwrap("")
