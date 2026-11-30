@@ -15,39 +15,7 @@ A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 
 ## Quick Install
 
-Make sure you have **Erlang** installed:
-
-<details>
-<summary>How to install Erlang on popular distros</summary>
-
-- **Arch Linux:**
-  ```sh
-  sudo pacman -S erlang-headless
-  ```
-- **Debian / Ubuntu:**
-  ```sh
-  sudo apt install erlang-nox
-  ```
-- **Fedora:**
-  ```sh
-  sudo dnf install erlang
-  ```
-- **openSUSE:**
-  ```sh
-  sudo zypper install erlang
-  ```
-- **Alpine Linux:**
-  ```sh
-  sudo apk add erlang
-  ```
-- **Void Linux:**
-  ```sh
-  sudo xbps-install -S erlang
-  ```
-
-</details>
-
-Then download the latest release binary:
+Download the standalone binary from the [Releases](https://github.com/slntly/calmy/releases/latest) page — no Erlang, Gleam, or Node/Bun runtime required:
 
 ```sh
 curl -L https://github.com/slntly/calmy/releases/latest/download/calmy -o ~/.local/bin/calmy
@@ -56,14 +24,26 @@ chmod +x ~/.local/bin/calmy
 
 ## Manual build & Install
 
-Make sure you have both [Gleam](https://gleam.run) and **Erlang** installed, then clone and build:
+### Option 1: Standalone Binary (via Bun)
+
+Requires [Gleam](https://gleam.run) and [Bun](https://bun.sh):
 
 ```sh
 git clone https://github.com/slntly/calmy.git
 cd calmy
-gleam build 
+gleam build --target javascript
+bun build ./entry.mjs --compile --minify --outfile calmy
+```
+
+### Option 2: Erlang Escript
+
+Requires [Gleam](https://gleam.run) and Erlang/OTP:
+
+```sh
+git clone https://github.com/slntly/calmy.git
+cd calmy
+gleam build
 gleam run -m gleescript
-mv calmy ~/.local/bin/
 ```
 
 ## License

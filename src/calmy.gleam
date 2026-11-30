@@ -21,14 +21,16 @@ fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {
 
   io.print(ansi.sync_start <> frame <> "\r\n" <> ansi.sync_end)
 
-  sleep(config.animation_speed)
+  use <- after(config.animation_speed)
 
   io.print("\r" <> ansi.cursor_up(config.entries() |> list.length()))
   animate(bottom_steam, mug.new_steam_row(), info)
 }
 
-@external(erlang, "timer", "sleep")
-fn sleep(ms: Int) -> Nil
+@external(erlang, "ffi", "after")
+@external(javascript, "./ffi.mjs", "after")
+fn after(ms: Int, callback: fn() -> a) -> Nil
 
-@external(erlang, "input_ffi", "exit_on_key")
+@external(erlang, "ffi", "exit_on_key")
+@external(javascript, "./ffi.mjs", "exit_on_key")
 fn exit_on_key(show_cursor: String) -> Nil
