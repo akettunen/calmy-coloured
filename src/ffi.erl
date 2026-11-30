@@ -1,4 +1,4 @@
--module(input_ffi).
+-module(ffi).
 -export([exit_on_key/1]).
 
 exit_on_key(ShowCursorSeq) ->
