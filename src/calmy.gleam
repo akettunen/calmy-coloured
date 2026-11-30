@@ -4,13 +4,12 @@ import gleam/io
 import gleam/list
 import gleam/string
 import mug
-import sysinfo
 
 pub fn main() {
   io.print(ansi.clear_screen <> ansi.hide_cursor <> "\r\n")
   exit_on_key(ansi.show_cursor)
 
-  animate(mug.new_steam_row(), mug.new_steam_row(), sysinfo.get_lines())
+  animate(mug.new_steam_row(), mug.new_steam_row(), config.entries())
 }
 
 fn animate(top_steam: String, bottom_steam: String, info: List(String)) -> Nil {

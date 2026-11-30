@@ -1,4 +1,3 @@
-import config
 import envoy
 import gleam/float
 import gleam/int
@@ -7,26 +6,15 @@ import gleam/result
 import gleam/string
 import simplifile
 
-pub fn get_lines() -> List(String) {
-  [
-    "os      " <> os(),
-    "kernel  " <> kernel(),
-    "shell   " <> shell(),
-    "uptime  " <> uptime(),
-    "",
-    motd(),
-  ]
-}
-
-fn motd() -> String {
-  let idx = int.random(list.length(config.quotes))
-  case list.drop(config.quotes, idx) {
+pub fn motd(quotes: List(String)) -> String {
+  let idx = int.random(list.length(quotes))
+  case list.drop(quotes, idx) {
     [first, ..] -> first
     [] -> "stay calm..."
   }
 }
 
-fn os() -> String {
+pub fn os() -> String {
   simplifile.read("/etc/os-release")
   |> result.unwrap("")
   |> string.split("\n")
@@ -36,7 +24,7 @@ fn os() -> String {
   |> string.replace("\"", "")
 }
 
-fn kernel() -> String {
+pub fn kernel() -> String {
   simplifile.read("/proc/sys/kernel/osrelease")
   |> result.unwrap("unknown")
   |> string.trim()
@@ -45,7 +33,7 @@ fn kernel() -> String {
   |> result.unwrap("unknown")
 }
 
-fn shell() -> String {
+pub fn shell() -> String {
   envoy.get("SHELL")
   |> result.unwrap("/bin/sh")
   |> string.split("/")
@@ -53,7 +41,7 @@ fn shell() -> String {
   |> result.unwrap("sh")
 }
 
-fn uptime() -> String {
+pub fn uptime() -> String {
   let secs =
     simplifile.read("/proc/uptime")
     |> result.unwrap("0")

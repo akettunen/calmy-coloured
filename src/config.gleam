@@ -1,3 +1,5 @@
+import sysinfo
+
 /// Time taken for a frame to change (ms)
 pub const animation_speed = 350
 
@@ -15,3 +17,15 @@ pub const quotes = [
   "let the world wait a little",
   "breathe in, breathe out",
 ]
+
+/// Lines of info that will be displayed to the side of the mug
+pub fn entries() -> List(String) {
+  [
+    "os      " <> sysinfo.os(),
+    "kernel  " <> sysinfo.kernel(),
+    "shell   " <> sysinfo.shell(),
+    "uptime  " <> sysinfo.uptime(),
+    "",
+    sysinfo.motd(quotes),
+  ]
+}
