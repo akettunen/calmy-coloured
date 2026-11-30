@@ -1,3 +1,4 @@
+import gleam/string.{pad_end}
 import sysinfo
 
 /// Time taken for a frame to change (ms)
@@ -18,13 +19,19 @@ pub const quotes = [
   "breathe in, breathe out",
 ]
 
+/// How wide the entry label will be, taking into account the
+/// addition of spaces at the end. I recommend calculating it
+/// as follows: the longest entry label + two spaces
+const label_width = 8
+
 /// Lines of info that will be displayed to the side of the mug
 pub fn entries() -> List(String) {
   [
-    "os      " <> sysinfo.os(),
-    "kernel  " <> sysinfo.kernel(),
-    "shell   " <> sysinfo.shell(),
-    "uptime  " <> sysinfo.uptime(),
+    // pad_end("<label>", label_width, " ") <> sysinfo.<entry>()
+    pad_end("os", label_width, " ") <> sysinfo.os(),
+    pad_end("kernel", label_width, " ") <> sysinfo.kernel(),
+    pad_end("shell", label_width, " ") <> sysinfo.shell(),
+    pad_end("uptime", label_width, " ") <> sysinfo.uptime(),
     "",
     sysinfo.motd(quotes),
   ]
