@@ -1,6 +1,9 @@
 import gleam/string.{pad_end}
 import sysinfo
 
+/// Current version, keep in sync with `gleam.toml`
+pub const version = "1.1.0"
+
 /// Time taken for a frame to change (ms)
 pub const animation_speed = 350
 

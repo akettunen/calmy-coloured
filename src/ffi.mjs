@@ -1,4 +1,9 @@
 import process from "node:process";
+import { toList } from "./gleam.mjs";
+
+export function argv() {
+  return toList(process.argv.slice(2));
+}
 
 export function exit_on_key(showCursorSeq) {
   if (process.stdin.isTTY) {

@@ -1,4 +1,5 @@
 import ansi
+import args
 import config
 import gleam/io
 import gleam/list
@@ -6,6 +7,16 @@ import gleam/string
 import mug
 
 pub fn main() {
+  case args.parse(args.argv()) {
+    Ok(args.Run) -> run()
+    Ok(args.Help) -> io.println(args.help_text())
+    Ok(args.Version) -> io.println(args.version_text())
+    Error(args.UnknownOption(option)) ->
+      io.println_error(args.error_text(option))
+  }
+}
+
+fn run() {
   io.print(ansi.clear_screen <> ansi.hide_cursor <> "\r\n")
   exit_on_key(ansi.show_cursor)
 
