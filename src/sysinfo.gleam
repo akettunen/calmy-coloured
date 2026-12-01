@@ -53,6 +53,18 @@ pub fn shell() -> String {
   |> result.unwrap("sh")
 }
 
+pub fn de_wm() -> String {
+  let raw =
+    envoy.get("XDG_CURRENT_DESKTOP")
+    |> result.lazy_or(fn() { envoy.get("DESKTOP_SESSION") })
+    |> result.unwrap("TTY")
+
+  raw
+  |> string.split(":")
+  |> list.last
+  |> result.unwrap(raw)
+}
+
 pub fn uptime() -> String {
   let secs =
     simplifile.read("/proc/uptime")
