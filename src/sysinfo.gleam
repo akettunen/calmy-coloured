@@ -80,10 +80,19 @@ pub fn uptime() -> String {
   let hours = { total_mins % 1440 } / 60
   let mins = total_mins % 60
 
-  int.to_string(days)
-  <> "d "
-  <> int.to_string(hours)
-  <> "h "
-  <> int.to_string(mins)
-  <> "m"
+  let parts =
+    [
+      case days > 0 {
+        True -> Ok(int.to_string(days) <> "d")
+        False -> Error(Nil)
+      },
+      case hours > 0 {
+        True -> Ok(int.to_string(hours) <> "h")
+        False -> Error(Nil)
+      },
+      Ok(int.to_string(mins) <> "m"),
+    ]
+    |> result.values()
+
+  string.join(parts, " ")
 }
