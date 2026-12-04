@@ -3,14 +3,17 @@ import gleam/list
 import gleam/string
 import gleeunit
 import mug
+import sysinfo
 
 pub fn main() -> Nil {
   gleeunit.main()
 }
 
 pub fn mug_dimensions_test() {
-  let lines = mug.build_mug("    #:#  ", "    :*   ")
-  assert list.length(lines) == config.entries() |> list.length()
+  let entries_length =
+    config.entries(sysinfo.motd(config.quotes)) |> list.length()
+  let lines = mug.build_mug("    #:#  ", "    :*   ", entries_length)
+  assert list.length(lines) == entries_length
   assert list.all(lines, fn(line) { string.length(line) == 9 })
 }
 

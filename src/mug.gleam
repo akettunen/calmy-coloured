@@ -11,7 +11,11 @@ pub fn new_steam_row() -> String {
   "    " <> steam <> "  "
 }
 
-pub fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
+pub fn build_mug(
+  top_steam: String,
+  bottom_steam: String,
+  height: Int,
+) -> List(String) {
   let mug = [
     top_steam,
     bottom_steam,
@@ -21,7 +25,7 @@ pub fn build_mug(top_steam: String, bottom_steam: String) -> List(String) {
     "  `*___*'",
   ]
 
-  pad_end(mug, config.entries() |> list.length(), " " |> string.repeat(9))
+  pad_end(mug, height, " " |> string.repeat(9))
 }
 
 fn pad_end(items: List(a), target_length: Int, pad_with: a) -> List(a) {

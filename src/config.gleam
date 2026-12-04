@@ -28,7 +28,7 @@ pub const quotes = [
 const label_width = 8
 
 /// Lines of info that will be displayed to the side of the mug
-pub fn entries() -> List(String) {
+pub fn entries(quote: String) -> List(String) {
   // available entries:
   // user, hostname, os, kernel, shell, uptime, motd, de_wm
   [
@@ -38,6 +38,6 @@ pub fn entries() -> List(String) {
     pad_end("shell", label_width, " ") <> sysinfo.shell(),
     pad_end("uptime", label_width, " ") <> sysinfo.uptime(),
     "",
-    sysinfo.motd(quotes),
+    quote,
   ]
 }
