@@ -63,4 +63,4 @@ After editing [`src/config.gleam`](src/config.gleam), simply recompile using one
 ## License
 
 Made with ❤️ for everyone under the [MIT license](LICENSE).
-+ Originally build by [slntly](https://github.com/slntly)💗💯
++ Originally made by [slntly](https://github.com/slntly)💗💯
