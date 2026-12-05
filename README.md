@@ -1,4 +1,4 @@
-# ☕ calmy-coffee
+# ☕ calmycoffee
 
 *add a bit of coziness to your Linux*
 > Linux is the only officially supported system!
