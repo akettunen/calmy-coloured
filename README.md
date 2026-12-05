@@ -1,4 +1,4 @@
-# ☕ calmy
+# ☕ calmy-coffee
 
 *add a bit of coziness to your Linux*
 > Linux is the only officially supported system!
@@ -7,8 +7,7 @@
 
 a minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of coffee.
 
-![calmy preview coloured](assets/calmyshowcase.gif)![calmy preview](assets/preview.gif)
-> See all the previews here: [Assets](https://github.com/akettunen/calmy-coloured/tree/main/assets)!
+![calmy preview coloured](assets/calmyshowcase.gif)
 
 ## Features
 
