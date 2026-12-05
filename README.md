@@ -4,7 +4,7 @@
 
 A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea.
 
-![calmy preview](assets/preview.gif)
+![calmy preview](assets/calmyshowcase.gif)
 
 ## Features
 
