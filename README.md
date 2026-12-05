@@ -5,14 +5,14 @@
 A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea.
 
 ![calmy preview coloured](assets/calmyshowcase.gif)![calmy preview](assets/preview.gif)
-> See all the previews here [Assets](https://github.com/akettunen/calmy-coloured/tree/main/assets)!
+> See all the previews here: [Assets](https://github.com/akettunen/calmy-coloured/tree/main/assets)!
 
 ## Features
 
-- Procedural rising steam animation (flicker-free synchronized terminal output)
-- Monochrome design that adapts to any terminal color scheme
-- Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a cozy message
-- Press any key to exit cleanly
++ Procedural rising steam animation (flicker-free synchronized terminal output)
++ Monochrome design that adapts to any terminal color scheme
++ Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a randomly selected cozy message
++ Press any key to exit cleanly
 
 ## Quick Install
 
