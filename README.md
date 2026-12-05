@@ -5,7 +5,7 @@
 > 
 > You can run calmy on Windows but its kinda tricky & its not officially supported...
 
-A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea & warm coffee like colors.
+a minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of coffee.
 
 ![calmy preview coloured](assets/calmyshowcase.gif)![calmy preview](assets/preview.gif)
 > See all the previews here: [Assets](https://github.com/akettunen/calmy-coloured/tree/main/assets)!
