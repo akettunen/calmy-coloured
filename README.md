@@ -5,6 +5,7 @@
 A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea.
 
 ![calmy preview](assets/calmyshowcase.gif)
+> See more previews here [Assets](https://github.com/akettunen/calmy-coloured/tree/main/assets)!
 
 ## Features
 
