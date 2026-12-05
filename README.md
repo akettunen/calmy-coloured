@@ -2,6 +2,7 @@
 
 *add a bit of coziness to your Linux*
 > Linux is the officially supported system!
+> 
 > You can run calmy on Windows but its kinda tricky & its not officially supported...
 
 A minimal, calm system fetch written in [Gleam](https://gleam.run/) with an animated steaming mug of tea.
