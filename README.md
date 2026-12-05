@@ -12,7 +12,6 @@ a minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 ## Features
 
 + Procedural rising steam animation (flicker-free synchronized terminal output)
-+ Monochrome design that adapts to any terminal color scheme
 + Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a randomly selected cozy message
 + Press any key to exit cleanly
 
@@ -64,3 +63,4 @@ After editing [`src/config.gleam`](src/config.gleam), simply recompile using one
 ## License
 
 Made with ❤️ for everyone under the [MIT license](LICENSE).
++ Originally build by [slntly](https://github.com/slntly)💗💯
