@@ -1,8 +1,9 @@
 import gleam/string.{pad_end}
+import gleam_community/ansi
 import sysinfo
 
 /// Current version, keep in sync with `gleam.toml`
-pub const version = "1.3.0"
+pub const version = "1.3.1"
 
 /// Time taken for a frame to change (ms)
 pub const animation_speed = 350
@@ -14,12 +15,12 @@ pub const steam_chars = ["#", "*", ":", "°", "·", ".", " ", " ", " "]
 /// selected and displayed the next time the calmy is run
 pub const quotes = [
   "take a deep breath...",
-  "slow down and sip your tea",
-  "cozy moments, quiet mind",
-  "warm cup, calm thoughts",
-  "no rush, enjoy the stillness",
-  "let the world wait a little",
-  "breathe in, breathe out",
+  "slow down and take a sip of your coffee...",
+  "cozy moments, quiet mind...",
+  "warm cup, calm thoughts...",
+  "no rush, enjoy the stillness...",
+  "let the world wait a little...",
+  "breathe in, breathe out...",
 ]
 
 /// How wide the entry label will be, taking into account the
@@ -27,17 +28,23 @@ pub const quotes = [
 /// as follows: the longest entry label + two spaces
 const label_width = 8
 
+/// Pads the label first, then colors it, so the invisible
+/// color codes don't break the alignment
+fn label(name: String) -> String {
+  name
+  |> pad_end(label_width, " ")
+  |> ansi.hex(0x8b5a2b)
+  |> ansi.bold
+}
+
 /// Lines of info that will be displayed to the side of the mug
 pub fn entries(quote: String) -> List(String) {
-  // available entries:
-  // user, hostname, os, kernel, shell, uptime, motd, de_wm
   [
-    // pad_end("<label>", label_width, " ") <> sysinfo.<entry>()
-    pad_end("os", label_width, " ") <> sysinfo.os(),
-    pad_end("kernel", label_width, " ") <> sysinfo.kernel(),
-    pad_end("shell", label_width, " ") <> sysinfo.shell(),
-    pad_end("uptime", label_width, " ") <> sysinfo.uptime(),
+    label("os") <> sysinfo.os(),
+    label("kernel") <> sysinfo.kernel(),
+    label("shell") <> sysinfo.shell(),
+    label("uptime") <> sysinfo.uptime(),
     "",
-    quote,
+    quote |> ansi.italic |> ansi.bold,
   ]
 }
