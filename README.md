@@ -15,15 +15,6 @@ a minimal, calm system fetch written in [Gleam](https://gleam.run/) with an anim
 + Minimal system info (`os`, `kernel`, `shell`, `uptime`) + a randomly selected cozy message
 + Press any key to exit cleanly
 
-## Quick Install
-
-Download the standalone binary from the [Releases](https://github.com/slntly/calmy/releases/latest) page — no Erlang, Gleam, or Node/Bun runtime required:
-
-```sh
-curl -L https://github.com/slntly/calmy/releases/latest/download/calmy -o ~/.local/bin/calmy
-chmod +x ~/.local/bin/calmy
-```
-
 ## Manual build & Install
 
 ### Option 1: Standalone Binary (via Bun)
@@ -31,7 +22,7 @@ chmod +x ~/.local/bin/calmy
 Requires [Gleam](https://gleam.run) and [Bun](https://bun.sh):
 
 ```sh
-git clone https://github.com/slntly/calmy.git
+git clone https://github.com/akettunen/calmycoffee.git
 cd calmy
 gleam build --target javascript
 bun build ./entry.mjs --compile --minify --outfile calmy
@@ -43,7 +34,7 @@ mv ./calmy ~/.local/bin/calmy # (optional) Move the compiled binary into your PA
 Requires [Gleam](https://gleam.run) and Erlang/OTP:
 
 ```sh
-git clone https://github.com/slntly/calmy.git
+git clone https://github.com/akettunen/calmycoffee.git
 cd calmy
 gleam build
 gleam run -m gleescript
@@ -64,3 +55,4 @@ After editing [`src/config.gleam`](src/config.gleam), simply recompile using one
 
 Made with ❤️ for everyone under the [MIT license](LICENSE).
 + Originally made by [slntly](https://github.com/slntly)💗💯
+  + Coffee look by [me](https://github.com/akettunen) 
