@@ -31,7 +31,7 @@ pub fn os() -> String {
   |> result.unwrap("")
   |> string.split("\n")
   |> list.find(fn(line) { string.starts_with(line, "PRETTY_NAME=") })
-  |> result.unwrap("PRETTY_NAME=\"Linux\"")
+  |> result.unwrap("PRETTY_NAME=\"unknown\"")
   |> string.replace("PRETTY_NAME=", "")
   |> string.replace("\"", "")
 }
